@@ -1,0 +1,51 @@
+:root { --fundo:#141213; --painel:#211d1e; --vermelho:#e5362b; --coral:#ff7a59; --claro:#f8f4f2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 1rem/1.6 Manrope, sans-serif; background: var(--fundo); color: var(--claro); overflow-x: hidden; }
+h1, h2, h3, strong { font-family: Oswald, sans-serif; line-height: 1.15; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+.topo { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: .6rem 6vw; background: #141213d9; backdrop-filter: blur(12px); }
+.marca img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; }
+nav { display: flex; gap: 1.25rem; }
+nav a { text-decoration: none; background: linear-gradient(var(--coral), var(--coral)) left bottom / 0 2px no-repeat; transition: background-size .3s; }
+nav a:hover { background-size: 100% 2px; }
+section, footer { padding: 5rem 6vw; scroll-margin-top: 3rem; }
+.hero { min-height: 85vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3rem; background: radial-gradient(circle at 80% 50%, #e5362b55, transparent 45%); }
+.entrada { flex: 1 1 320px; }
+.entrada > * { animation: sobe .8s both; }
+.entrada p { margin: 1rem 0 2rem; max-width: 34ch; font-size: 1.2rem; animation-delay: .15s; }
+.entrada a { animation-delay: .3s; }
+.botao { display: inline-block; background: var(--vermelho); padding: .9rem 1.8rem; border-radius: 99px; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.botao:hover { transform: translateY(-3px); box-shadow: 0 10px 30px #e5362b66; }
+.prato { width: min(75vw, 370px); aspect-ratio: 1; margin: auto; animation: flutua 6s ease-in-out infinite; }
+.prato img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 6px solid var(--vermelho); }
+.faixa { display: flex; overflow: hidden; white-space: nowrap; background: var(--vermelho); padding: .7rem 0; font: 500 1.3rem Oswald, sans-serif; }
+.faixa p { padding-right: .4em; animation: corre 25s linear infinite; }
+.precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.precos article { display: flex; flex-direction: column; background: var(--painel); padding: 2rem; border-radius: 18px; border-top: 4px solid var(--vermelho); }
+.precos strong { margin-top: auto; padding-top: 1.5rem; font-size: 2.8rem; color: var(--coral); font-variant-numeric: tabular-nums; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; padding: 0 6vw; }
+.galeria img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+button { font: 700 .95rem Manrope, sans-serif; color: inherit; background: var(--painel); border: 0; border-radius: 99px; padding: .6rem 1.1rem; cursor: pointer; transition: background .25s, transform .2s; }
+button:hover { transform: translateY(-2px); }
+button[aria-pressed="true"] { background: var(--vermelho); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+.itens li { display: flex; justify-content: space-between; gap: 1rem; background: var(--painel); padding: 1.2rem; border-radius: 14px; animation: sobe .45s both; transition: background .25s; }
+.itens li:hover { background: #352a2b; }
+.itens p, .nota { font-size: .9rem; opacity: .75; }
+.itens span { color: var(--coral); font-weight: 700; white-space: nowrap; }
+.nota { margin-top: 2rem; }
+footer { background: var(--painel); }
+.anima .surge { opacity: 0; transform: translateY(35px); transition: opacity .7s, transform .7s; }
+.anima .surge.visivel { opacity: 1; transform: none; }
+@keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+@keyframes flutua { 50% { transform: translateY(-18px); } }
+@keyframes corre { to { transform: translateX(-100%); } }
+@media (max-width: 500px) { nav { gap: .8rem; font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
